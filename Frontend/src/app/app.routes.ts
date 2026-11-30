@@ -11,10 +11,19 @@ import { ResourcePool } from './features/resource-pool/resource-pool';
 import { ProjectCandidates } from './features/project-candidates/project-candidates';
 import { Allocations } from './features/allocations/allocations';
 
+import { authGuard } from './core/guards/auth.guard';
+
 export const routes: Routes = [
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./features/auth/login/login')
+        .then(m => m.Login)
+  },
   {
     path: '',
     component: MainLayout,
+    canActivate: [authGuard],
     children: [
       {
         path: 'dashboard',
@@ -41,8 +50,8 @@ export const routes: Routes = [
         component: ResourcePool
       },
       {
-        path:'project-candidates',
-        component: ProjectCandidates 
+        path: 'project-candidates',
+        component: ProjectCandidates
       },
       {
         path: 'allocations',
