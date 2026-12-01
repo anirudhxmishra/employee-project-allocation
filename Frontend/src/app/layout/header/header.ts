@@ -1,5 +1,7 @@
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
-import { Component } from '@angular/core';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -9,5 +11,15 @@ import { Component } from '@angular/core';
   styleUrl: './header.scss'
 })
 export class Header {
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
+  readonly userEmail = this.authService.getUserEmail() ?? '';
+  readonly userRole = this.authService.getUserRoles().join(', ');
+  readonly userInitial = this.userEmail.charAt(0).toUpperCase();
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigateByUrl('/login', { replaceUrl: true });
+  }
 }
