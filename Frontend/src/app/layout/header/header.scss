@@ -1,18 +1,34 @@
+
 .header {
-  height: 70px;
-  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: 70px;
+  padding: 0 28px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   background: #ffffff;
   border-bottom: 1px solid #e8eaf0;
+}
+
+.header-title {
+  min-width: 0;
 
   h3 {
     margin: 0;
+    color: #1e293b;
     font-size: 16px;
-    font-weight: 600;
-    color: #334155;
+    font-weight: 700;
+  }
+
+  span {
+    display: block;
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 11px;
   }
 }
 
@@ -24,13 +40,14 @@
 }
 
 .avatar {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
   display: grid;
   place-items: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border: 1px solid #bfdbfe;
   border-radius: 50%;
-  background: #dbeafe;
+  background: #eff6ff;
   color: #1d4ed8;
   font-size: 15px;
   font-weight: 700;
@@ -43,31 +60,36 @@
 }
 
 .user-email {
-  max-width: 240px;
+  max-width: 230px;
   overflow: hidden;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #1e293b;
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .user-role {
-  color: #64748b;
-  font-size: 12px;
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: 11px;
 }
 
 .logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   margin-left: 8px;
-  padding: 8px 16px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
+  padding: 9px 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
   background: #ffffff;
-  color: #334155;
-  font-size: 13px;
+  color: #475569;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: all 0.18s ease;
 
   &:hover {
     border-color: #fecaca;
@@ -81,24 +103,44 @@
   }
 }
 
+.logout-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
 @media (max-width: 640px) {
   .header {
-    padding: 0 14px;
+    min-height: 64px;
+    padding: 0 12px;
+    gap: 8px;
+  }
 
-    h3 {
-      display: none;
-    }
+  .header-title {
+    display: none;
   }
 
   .user-section {
     width: 100%;
-  }
-
-  .logout-button {
-    margin-left: auto;
+    gap: 9px;
   }
 
   .user-email {
     max-width: 150px;
+  }
+
+  .logout-button {
+    margin-left: auto;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .user-email {
+    max-width: 105px;
+  }
+
+  .logout-button {
+    gap: 4px;
+    font-size: 11px;
   }
 }

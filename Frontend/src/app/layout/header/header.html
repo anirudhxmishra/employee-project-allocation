@@ -1,16 +1,29 @@
+
 <header class="header">
-  <h3>Employee Project Allocation</h3>
+  <div class="header-title">
+    <h3>Employee Project Allocation</h3>
+    <span>Management Workspace</span>
+  </div>
 
   <div class="user-section">
-    <div class="avatar" aria-hidden="true">{{ userInitial }}</div>
+    <div class="avatar" aria-hidden="true">
+      {{ userInitial }}
+    </div>
 
     <div class="user-details">
-      <span class="user-email" [title]="userEmail">{{ userEmail }}</span>
+      <span class="user-email" [title]="userEmail">
+        {{ userEmail }}
+      </span>
       <span class="user-role">{{ userRole }}</span>
     </div>
 
-    <button type="button" class="logout-button" (click)="logout()">
-      Logout
+    <button type="button"
+            class="logout-button"
+            (click)="logout()"
+            title="Sign out"
+            aria-label="Sign out">
+      <span class="logout-icon">↪</span>
+      <span>Logout</span>
     </button>
   </div>
 </header>

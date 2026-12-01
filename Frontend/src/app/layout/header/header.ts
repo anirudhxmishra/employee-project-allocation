@@ -14,9 +14,9 @@ export class Header {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
-  readonly userEmail = this.authService.getUserEmail() ?? '';
-  readonly userRole = this.authService.getUserRoles().join(', ');
-  readonly userInitial = this.userEmail.charAt(0).toUpperCase();
+  readonly userEmail = this.authService.getUserEmail() ?? 'User';
+  readonly userRole = this.authService.getUserRoles().join(', ') || 'User';
+  readonly userInitial = this.userEmail.charAt(0).toUpperCase() || 'U';
 
   logout(): void {
     this.authService.logout();
