@@ -1,10 +1,12 @@
-
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 
 import { LoginRequest } from '../models/auth/login-request.model';
 import { LoginResponse } from '../models/auth/login-response.model';
+
+// Must exactly match the role name seeded by the backend.
+export const HR_ADMIN_ROLE = 'HR Admin';
 
 @Injectable({
   providedIn: 'root'
@@ -36,7 +38,15 @@ export class AuthService {
   }
 
   getUserRoles(): string[] {
-    return JSON.parse(sessionStorage.getItem('userRoles') || '[]');
+    try {
+      const roles: unknown = JSON.parse(
+        sessionStorage.getItem('userRoles') || '[]'
+      );
+
+      return Array.isArray(roles) ? roles : [];
+    } catch {
+      return [];
+    }
   }
 
   isAuthenticated(): boolean {
