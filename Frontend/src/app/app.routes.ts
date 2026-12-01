@@ -12,6 +12,7 @@ import { ProjectCandidates } from './features/project-candidates/project-candida
 import { Allocations } from './features/allocations/allocations';
 
 import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
   {
@@ -23,7 +24,9 @@ export const routes: Routes = [
   {
     path: '',
     component: MainLayout,
-    canActivate: [authGuard],
+    canActivate: [authGuard, roleGuard],
+    // Re-checks the session and role on every navigation between child pages.
+    canActivateChild: [authGuard, roleGuard],
     children: [
       {
         path: 'dashboard',
