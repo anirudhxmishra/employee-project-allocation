@@ -1,9 +1,6 @@
 
-import { Component } from '@angular/core';
-import {
-  RouterLink,
-  RouterLinkActive
-} from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import {
   LucideHouse,
@@ -12,8 +9,13 @@ import {
   LucideBriefcaseBusiness,
   LucideUserRoundSearch,
   LucideClipboardList,
-  LucideCalendarCheck
+  LucideCalendarCheck,
+  LucidePanelLeftClose,
+  LucidePanelLeftOpen,
+  LucideLogOut
 } from '@lucide/angular';
+
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -27,12 +29,23 @@ import {
     LucideBriefcaseBusiness,
     LucideUserRoundSearch,
     LucideClipboardList,
-    LucideCalendarCheck
+    LucideCalendarCheck,
+    LucidePanelLeftClose,
+    LucidePanelLeftOpen,
+    LucideLogOut
   ],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss'
 })
 export class Sidebar {
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
+  isCollapsed = false;
+
+  readonly userEmail = this.authService.getUserEmail() ?? 'User';
+  readonly userRole = this.authService.getUserRoles().join(', ') || 'User';
+  readonly userInitial = this.userEmail.charAt(0).toUpperCase() || 'U';
 
   readonly navigationItems = [
     { label: 'Dashboard', route: '/dashboard', icon: 'dashboard' },
@@ -45,4 +58,12 @@ export class Sidebar {
     { label: 'Project Skills', route: '/project-skills', icon: 'project-skills' }
   ];
 
+  toggleSidebar(): void {
+    this.isCollapsed = !this.isCollapsed;
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigateByUrl('/login', { replaceUrl: true });
+  }
 }

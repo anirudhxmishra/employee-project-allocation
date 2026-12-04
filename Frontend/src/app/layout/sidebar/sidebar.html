@@ -1,19 +1,42 @@
 
-<aside class="sidebar">
+<aside class="sidebar" [class.collapsed]="isCollapsed">
+
   <div class="brand">
     <div class="brand-logo">EP</div>
-    <span class="brand-caption">Workspace</span>
+
+    @if (!isCollapsed) {
+    <div class="brand-text">
+      <span class="brand-title">Workspace</span>
+      <span class="brand-subtitle">Employee Management</span>
+    </div>
+    }
+
+    <button type="button"
+            class="toggle-button"
+            (click)="toggleSidebar()"
+            [attr.aria-label]="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+            [title]="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+
+      @if (isCollapsed) {
+      <svg lucidePanelLeftOpen [size]="18"></svg>
+      } @else {
+      <svg lucidePanelLeftClose [size]="18"></svg>
+      }
+    </button>
   </div>
 
   <nav class="navigation" aria-label="Main navigation">
+    @if (!isCollapsed) {
     <p class="menu-heading">MAIN MENU</p>
+    }
 
     @for (item of navigationItems; track item.route) {
     <a class="nav-item"
        [routerLink]="item.route"
        routerLinkActive="active"
-       [attr.title]="item.label"
+       [attr.title]="isCollapsed ? item.label : null"
        ariaCurrentWhenActive="page">
+
       @switch (item.icon) {
       @case ('dashboard') {
       <svg lucideHouse [size]="20"></svg>
@@ -41,12 +64,46 @@
       }
       }
 
-      <span>{{ item.label }}</span>
+      @if (!isCollapsed) {
+      <span class="nav-label">{{ item.label }}</span>
+      }
     </a>
     }
   </nav>
 
   <div class="sidebar-footer">
-    <span>Employee Project Allocation</span>
+    <div class="profile-section">
+      <div class="profile-avatar" [title]="userEmail">
+        {{ userInitial }}
+      </div>
+
+      @if (!isCollapsed) {
+      <div class="profile-details">
+        <span class="profile-email" [title]="userEmail">
+          {{ userEmail }}
+        </span>
+        <span class="profile-role">{{ userRole }}</span>
+      </div>
+      }
+    </div>
+
+    <button type="button"
+            class="logout-button"
+            (click)="logout()"
+            title="Logout"
+            aria-label="Logout">
+
+      <svg lucideLogOut [size]="19"></svg>
+
+      @if (!isCollapsed) {
+      <span>Logout</span>
+      }
+    </button>
+
+    @if (!isCollapsed) {
+    <div class="footer-brand">
+      Employee Project Allocation
+    </div>
+    }
   </div>
 </aside>
