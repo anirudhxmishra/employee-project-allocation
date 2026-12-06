@@ -1,165 +1,92 @@
-# Employee Project Allocation Portal
+<h1 align="center">Employee Project Allocation Portal</h1>
 
 <p align="center">
-  <strong>A centralized workforce planning and project resource management platform</strong><br>
-  Manage employees, skills, project requirements, candidate pipelines, and allocations in one place.
+  <strong>Match the right people to the right projects, based on skills and availability.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white" alt="Angular 22">
   <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
-  <img src="https://img.shields.io/badge/SQL_Server-Database-CC2927?logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
-  <img src="https://img.shields.io/badge/JWT-Authentication-000000?logo=jsonwebtokens&logoColor=white" alt="JWT Authentication">
+  <img src="https://img.shields.io/badge/SQL_Server-CC2927?logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
+  <img src="https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white" alt="JWT">
+</p>
+
+<p align="center">
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-how-it-works">How It Works</a> •
+  <a href="#-features">Features</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-business-rules">Rules</a> •
+  <a href="#-api">API</a>
 </p>
 
 ---
 
-## Overview
+## 💡 What is it?
 
-The Employee Project Allocation Portal is a full-stack HR resource management application that helps administrators manage workforce information and align employee skills with project needs.
+A full-stack HR tool for administrators to manage employees, skills, and projects, find skill-matched candidates, and allocate people to active work, while keeping a full allocation history.
 
-It supports the resource lifecycle—from maintaining employee and project data, discovering skill-matched candidates, and allocating staff to active projects, through releasing resources and retaining allocation history.
+## 🔄 How It Works
 
-## Key Capabilities
-
-| Module | What it supports |
-|---|---|
-| **Dashboard** | Workforce availability, project activity, and allocation statistics |
-| **Employees** | Employee records, locations, contact details, training information, and skills |
-| **Skills** | Central skill catalog and employee-skill associations |
-| **Projects** | Client, technology, location, timeline, capacity, and project status |
-| **Project Skills** | Skills and technical requirements defined per project |
-| **Resource Pool** | Available employee discovery and project-based skill filtering |
-| **Project Candidates** | Candidate tracking with Applied, Shortlisted, Interview, and Rejected statuses |
-| **Allocations** | Project assignment, role, active/released status, and allocation history |
-| **Authentication** | JWT login, protected routes, and HR Admin authorization |
-
-## Business Rules
-
-- Employee codes, employee emails, skill names, and project codes are unique.
-- Employees and projects can have multiple skill associations, without duplicate links.
-- An employee can have only **one active allocation** at a time.
-- Released employees can be allocated again; allocation history remains available.
-- New allocations are restricted to active projects.
-- Resource Pool excludes employees who are actively allocated.
-- Project-based resource filtering matches **all** skills assigned to that project.
-- Projects without configured skills can return all available employees.
-- Employees and projects with allocation history are protected from deletion.
-- Management APIs require authenticated HR Admin access.
-
-## Technology
-
-**Frontend:** Angular 22, TypeScript, standalone components, HTML, SCSS, Angular Router, HTTP Client, route guards, and HTTP interceptors.
-
-**Backend:** ASP.NET Core Web API (.NET 10), C#, Entity Framework Core, service-layer architecture, ASP.NET Core Identity, JWT, and role-based authorization.
-
-**Database & Tools:** SQL Server / LocalDB, EF Core migrations, Swagger / OpenAPI, Git, and GitHub.
-
-## Architecture
-
-```text
-Angular SPA
-  ├── Feature modules and shared layout
-  ├── Auth service, route guards, HTTP interceptor
-  └── REST API integration
-          │
-          ▼
-ASP.NET Core Web API
-  ├── Controllers
-  ├── DTOs and Models
-  ├── Service Layer
-  ├── Authentication / Authorization
-  └── Entity Framework Core
-          │
-          ▼
-SQL Server
-  ├── Employees and Skills
-  ├── Projects and Project Skills
-  ├── Project Candidates
-  ├── Project Allocations
-  └── Identity and Role Tables
+```mermaid
+flowchart LR
+    A[Define project<br/>& required skills] --> B[Resource Pool<br/>skill-matched, available only]
+    B --> C[Track candidates<br/>Applied → Shortlisted → Interview]
+    C --> D[Allocate<br/>one active project per employee]
+    D --> E[Release<br/>history retained]
+    E -.available again.-> B
 ```
 
-## Project Structure
+## ✨ Features
 
-```text
-employee-project-allocation/
-├── Backend/
-│   ├── Controllers/
-│   ├── Data/
-│   ├── DTOs/
-│   ├── Models/
-│   ├── Services/
-│   │   ├── Interfaces/
-│   │   └── Implementations/
-│   ├── Migrations/
-│   ├── Properties/
-│   ├── Program.cs
-│   └── EmployeeProjectAllocation.csproj
-├── Frontend/
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── core/       # Authentication, guards, interceptors
-│   │   │   ├── layout/
-│   │   │   └── features/   # Dashboard and business modules
-│   │   ├── assets/
-│   │   └── styles.scss
-│   ├── angular.json
-│   ├── package.json
-│   └── tsconfig.json
-├── README.md
-└── .gitignore
-```
+<table>
+  <tr>
+    <td width="33%"><b>📊 Dashboard</b><br>Availability, project activity, allocation stats</td>
+    <td width="33%"><b>👥 Employees & Skills</b><br>Records, contacts, training, skill catalog</td>
+    <td width="33%"><b>📁 Projects</b><br>Client, tech, timeline, capacity, status</td>
+  </tr>
+  <tr>
+    <td><b>🔍 Resource Pool</b><br>Find available staff matching <i>all</i> project skills</td>
+    <td><b>🧑‍💼 Candidates</b><br>Applied, Shortlisted, Interview, Rejected</td>
+    <td><b>🔐 Secure Access</b><br>JWT login, guarded routes, HR Admin role</td>
+  </tr>
+</table>
 
-## Getting Started
+## 🚀 Quick Start
 
-### Prerequisites
-
-- .NET 10 SDK
-- Node.js and npm compatible with Angular 22
-- Angular CLI
-- SQL Server LocalDB or SQL Server
-- Visual Studio / Visual Studio Code
-- Git
-
-### 1. Clone the repository
+**Requires:** .NET 10 SDK · Node.js + Angular CLI · SQL Server / LocalDB · Git
 
 ```bash
 git clone https://github.com/anirudhxmishra/employee-project-allocation.git
 cd employee-project-allocation
 ```
 
-### 2. Configure the database
+<details open>
+<summary><b>1️⃣ Backend</b> &nbsp;→ <code>http://localhost:5104</code></summary>
 
-Set `DefaultConnection` in `Backend/appsettings.json` to match your SQL Server instance. Example for LocalDB:
+<br>
+
+Set `DefaultConnection` in `Backend/appsettings.json` (LocalDB example):
 
 ```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=EmployeeProjectAllocationDB;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
-  }
-}
+"DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=EmployeeProjectAllocationDB;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
 ```
 
-### 3. Configure secrets
-
-Set the JWT signing key and HR Admin credentials using ASP.NET Core User Secrets or environment variables. Never commit passwords, signing keys, or other sensitive values.
-
-### 4. Run the backend
+Set the JWT signing key and HR Admin credentials via **User Secrets** or environment variables. Never commit them.
 
 ```bash
 cd Backend
 dotnet restore
 dotnet ef database update
-dotnet build
 dotnet run
 ```
 
-Example backend URL: `http://localhost:5104`
+</details>
 
-### 5. Run the frontend
+<details open>
+<summary><b>2️⃣ Frontend</b> &nbsp;→ <code>http://localhost:4200</code></summary>
 
-Open another terminal:
+<br>
 
 ```bash
 cd Frontend
@@ -167,21 +94,90 @@ npm install
 ng serve
 ```
 
-Frontend URL: `http://localhost:4200`
+Sign in with the HR Admin account you configured.
 
-Open the frontend in your browser and sign in with the configured HR Admin account. Swagger is available at the backend's configured Swagger URL in Development mode (commonly `http://localhost:5104/swagger`).
+</details>
 
-## API Modules
+> 💡 In Development mode, Swagger is available at `http://localhost:5104/swagger`.
 
-The REST API is organized around these areas:
+## 🏗 Architecture
+
+```mermaid
+flowchart TB
+    subgraph FE[Angular SPA]
+        F1[Feature modules & layout]
+        F2[Auth service · Guards · Interceptor]
+    end
+    subgraph BE[ASP.NET Core Web API]
+        B1[Controllers → Services → EF Core]
+        B2[Identity · JWT · Role authorization]
+    end
+    DB[(SQL Server)]
+    FE -- REST --> BE --> DB
+```
+
+<details>
+<summary><b>📂 Project structure</b></summary>
+
+```text
+employee-project-allocation/
+├── Backend/    Controllers · Data · DTOs · Models · Services · Migrations · Program.cs
+└── Frontend/   src/app/{core, layout, features}
+```
+
+</details>
+
+<details>
+<summary><b>🧰 Tech stack</b></summary>
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Angular 22, TypeScript, standalone components, SCSS, Router, route guards, HTTP interceptors |
+| Backend | ASP.NET Core Web API (.NET 10), C#, EF Core, service layer, Identity, JWT |
+| Data & Tools | SQL Server / LocalDB, EF migrations, Swagger / OpenAPI, Git |
+
+</details>
+
+## 📏 Business Rules
+
+<details>
+<summary><b>Allocation</b></summary>
+
+- One **active allocation** per employee at a time
+- New allocations only on **active projects**
+- Released employees can be allocated again; history is kept
+- Employees and projects with allocation history cannot be deleted
+
+</details>
+
+<details>
+<summary><b>Resource matching</b></summary>
+
+- Resource Pool excludes actively allocated employees
+- Project filtering requires employees to match **all** project skills
+- Projects with no skills configured return all available employees
+
+</details>
+
+<details>
+<summary><b>Data integrity & security</b></summary>
+
+- Unique: employee codes, employee emails, skill names, project codes
+- No duplicate employee-skill or project-skill links
+- All management APIs require authenticated **HR Admin** access
+
+</details>
+
+## 🔌 API
 
 `Auth` · `Employees` · `Skills` · `Projects` · `ProjectSkills` · `ResourcePool` · `ProjectCandidates` · `Allocations` · `Dashboard`
 
-For endpoint details and request/response schemas, run the backend in Development mode and use Swagger / OpenAPI.
+Run the backend in Development mode and open **Swagger** for full request/response schemas.
 
-## Sample Development Data
+## 🗃 Sample Data
 
-The documented development database includes:
+<details>
+<summary><b>View seeded development data</b></summary>
 
 | Entity | Records |
 |---|---:|
@@ -191,32 +187,15 @@ The documented development database includes:
 | Employee Skills | 242 |
 | Project Skills | 57 |
 | Project Candidates | 799 |
-| Allocation History | 100 |
-| Active Allocations | 75 |
-| Released Allocations | 25 |
+| Allocations (75 active · 25 released) | 100 |
 
-Sample data includes multiple locations and technology skill areas. It is intended for local development and demonstration.
+For local development and demos only.
 
-## Security & Data Integrity
-
-- JWT-based authentication and HR Admin role authorization
-- Angular route guards and token-injecting HTTP interceptor
-- Database constraints and indexes for uniqueness and allocation integrity
-- Sensitive configuration managed outside source control
-
-## Project Status
-
-Core application modules and workflows are implemented, including employee and project management, skill-based resource discovery, candidate tracking, allocation and release history, dashboard statistics, and authenticated administration.
-
-## Author & Repository
-
-**Anirudh Mishra**
-
-- GitHub: [@anirudhxmishra](https://github.com/anirudhxmishra)
-- Repository: [Employee Project Allocation Portal](https://github.com/anirudhxmishra/employee-project-allocation)
+</details>
 
 ---
 
 <p align="center">
-  <sub>Built as a portfolio project demonstrating enterprise-style workforce management with Angular, ASP.NET Core, and SQL Server.</sub>
+  Built by <a href="https://github.com/anirudhxmishra"><b>Anirudh Mishra</b></a><br>
+  <sub>A portfolio project demonstrating enterprise-style workforce management with Angular, ASP.NET Core, and SQL Server.</sub>
 </p>
